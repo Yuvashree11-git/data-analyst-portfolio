@@ -1,7 +1,7 @@
 # Yuvashree M — Data Analyst Portfolio
 
 **Junior Data Analyst | Business Intelligence**  
-Bengaluru, India · Open to relocate to Chennai · [LinkedIn](https://www.linkedin.com/in/yuvashree-m)
+Bengaluru, India · Open to relocate to Chennai · [LinkedIn](https://www.linkedin.com/in/yuvashree-m-57113a292)
 
 I am an MCA graduate who turns operational data into clear, decision-ready reporting. My background combines hands-on analyst experience in healthcare operations with academic projects in booking analytics and computer-vision-based engagement reporting.
 
