@@ -19,7 +19,18 @@ At Omega Healthcare, I analysed more than 10,000 medical insurance claims a mont
 
 ## Featured projects
 
-### 1. [Salon Booking Analytics](projects/salon-booking-analytics/README.md)
+### 1. [Healthcare Claims Analytics](projects/healthcare-claims-analytics/README.md)
+
+A claims analytics project inspired by my Accounts Receivable Analyst experience: paid, denied and rejected claims, denial reasons, payer performance, turnaround time and recovery rate.
+
+- Generated and analysed **126,439 synthetic claims** across 12 months — about **10,537 claims a month**, a similar scale to my AR analyst work
+- Found **missing documentation** was the top denial reason at **27.9%** of problem claims, with a monthly rejection-rate trend and payer comparison
+- Built runnable Python/pandas analysis, SQL queries with JOINs, CTEs and window functions, charts, tests and a dashboard-ready CSV for Excel, Power BI or Tableau
+- Clearly labelled synthetic demo data only — no real patient, payer or company data
+
+**Tools:** SQL, Python, pandas, EDA, KPI reporting, data validation
+
+### 2. [Salon Booking Analytics](projects/salon-booking-analytics/README.md)
 
 An academic analytics project exploring 12+ months of synthetic appointment data to understand demand patterns in a beautician booking system.
 
@@ -30,7 +41,7 @@ An academic analytics project exploring 12+ months of synthetic appointment data
 
 **Tools:** Python, SQL, Microsoft Excel, Power BI, EDA
 
-### 2. [Student Engagement Detection & Reporting](projects/student-engagement-detection/README.md)
+### 3. [Student Engagement Detection & Reporting](projects/student-engagement-detection/README.md)
 
 My MCA final-year project, using Python and OpenCV to classify student engagement from annotated image frames and summarise it for instructors.
 
