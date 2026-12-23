@@ -1,0 +1,3 @@
+pandas>=1.5
+# optional, only for detection_scaffold.py:
+# opencv-python>=4.8

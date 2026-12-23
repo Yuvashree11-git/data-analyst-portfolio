@@ -37,8 +37,12 @@ No student photographs, video frames or real student records are included in thi
 
 | File | Purpose |
 | --- | --- |
-| [`reporting.py`](reporting.py) | Self-contained Python demo. Reads `sample_sessions.csv`, aggregates active/passive/absent frame counts into session-level summaries, flags sessions and students needing attention, prints a summary and writes `outputs/session_summary.md`. |
+| [`generate_data.py`](generate_data.py) | Deterministic synthetic session generator (30 anonymous students x 12 sessions). |
+| [`reporting.py`](reporting.py) | pandas reporting pipeline: active/passive/absent rates, engagement scores, at-risk flags, session and student summaries, time-saved estimate; writes CSV/JSON to `outputs/`. |
+| [`detection_scaffold.py`](detection_scaffold.py) | OpenCV pipeline structure (capture -> detect -> classify -> aggregate -> report). Recreated scaffold only: not the original model, no weights, no student images/video, no accuracy claimed. |
+| [`test_reporting.py`](test_reporting.py) | Self-checks: determinism, rates sum to 1, session/student counts, time-saved estimate. |
 | [`sample_sessions.csv`](sample_sessions.csv) | Small synthetic sample dataset. Not real student data. |
+| [`requirements.txt`](requirements.txt) | pandas; OpenCV optional for the scaffold. |
 
 ### How the demo scoring works
 
@@ -55,10 +59,12 @@ These thresholds are documented demo rules chosen to make the reporting logic tr
 From this folder:
 
 ```bash
-python3 reporting.py
+pip install -r requirements.txt
+python3 reporting.py       # session/student summaries -> outputs/
+python3 test_reporting.py  # self-checks
 ```
 
-This prints the session summary to the terminal and writes a Markdown summary to `outputs/session_summary.md`. The `outputs/` folder is generated locally and is gitignored. The demo uses only the Python standard library.
+This prints the session summary and writes `session_summary.csv`, `student_summary.csv` and `summary.json` to `outputs/` (gitignored).
 
 ## Limitations
 

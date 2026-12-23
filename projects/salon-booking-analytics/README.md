@@ -54,20 +54,23 @@ Monthly revenue trend, top services and busiest time windows are reported alongs
 
 | File | Purpose |
 | --- | --- |
-| [`analysis.py`](analysis.py) | Deterministic Python demo. Generates clearly labelled synthetic appointment data, computes the KPIs above, prints a summary and writes `outputs/summary.md`. |
-| [`queries.sql`](queries.sql) | Documented example SQL queries against an assumed bookings schema: peak windows, top services, cancellation rate and monthly revenue trend. These are portfolio recreation queries, not original production code. |
-
-The demo uses only the Python standard library, so it runs without installing packages. The synthetic data is generated with a fixed random seed, so results are reproducible.
+| [`generate_data.py`](generate_data.py) | Deterministic synthetic appointment generator (fixed seed, 12 months, 3 peak windows, ~23% capacity gap by design). |
+| [`analysis.py`](analysis.py) | pandas EDA + 8 KPIs, loads data into SQLite, executes `queries.sql`, writes CSV/JSON results and matplotlib charts to `outputs/`. |
+| [`queries.sql`](queries.sql) | Runnable SQLite SQL: JOINs, CTEs and window functions (RANK, LAG) for peak windows, top services, monthly revenue trend, cancellations and repeat customers. |
+| [`test_salon.py`](test_salon.py) | Self-checks: determinism, KPI ranges, 3 peak windows, 5 top services, all SQL queries run. |
+| [`requirements.txt`](requirements.txt) | pandas and matplotlib. |
 
 ### How to run
 
 From this folder:
 
 ```bash
-python3 analysis.py
+pip install -r requirements.txt
+python3 analysis.py      # KPIs, SQL results, charts -> outputs/
+python3 test_salon.py    # self-checks
 ```
 
-This prints the KPI summary to the terminal and writes a Markdown summary to `outputs/summary.md`. The `outputs/` folder is generated locally and is gitignored.
+Outputs include `summary.json`, per-query CSVs, the synthetic appointments CSV and two charts. The `outputs/` folder is generated locally and is gitignored. Skills demonstrated: SQL (JOINs/CTEs/window functions), Python/pandas EDA, KPI design; the original dashboard work used Excel (PivotTables, Power Query) and Power BI, and Tableau is part of my current BI skill set.
 
 ## Limitations
 
