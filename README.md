@@ -11,9 +11,9 @@ At Omega Healthcare, I analysed more than 10,000 medical insurance claims a mont
 
 | Area | Skills |
 | --- | --- |
-| Programming & querying | Python, SQL, Pandas, NumPy |
-| Data analysis | Exploratory data analysis (EDA), data cleaning, data validation, descriptive statistics |
-| Visualisation & BI | Power BI, Microsoft Excel, Excel dashboards, KPI development, business reporting |
+| Programming & querying | SQL (JOINs, GROUP BY, subqueries, CTEs, window functions), Python, Pandas, NumPy |
+| Data analysis | Exploratory data analysis (EDA), A/B testing, data cleaning, data validation, descriptive statistics |
+| Visualisation & BI | Power BI (data modelling, relationships), Tableau, Microsoft Excel (PivotTables, VLOOKUP/XLOOKUP/INDEX-MATCH, Power Query), Excel dashboards, KPI development, business reporting |
 | Databases & tools | Oracle Database, DBMS, machine learning fundamentals, OpenCV |
 | Languages | English, Kannada, Hindi, Tamil, Telugu, French (basic) |
 
