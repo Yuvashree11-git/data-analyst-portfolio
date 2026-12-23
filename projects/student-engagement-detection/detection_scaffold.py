@@ -1,47 +1,67 @@
-"""OpenCV detection scaffold — recreated demo structure only.
+"""OpenCV detection outline - recreated demo structure only.
 
-The original MCA project classified engagement from annotated frames
-with Python/OpenCV. This file shows the module structure such a
-pipeline would use; it is NOT the original model, contains no trained
-weights, and ships with no student images or video. Running it without
-a camera/video input simply prints the pipeline stages.
+The original MCA project used Python and OpenCV to classify
+student engagement from annotated frames.
+
+This file only shows the shape (structure) of such a program.
+It is NOT the original model. It has no trained weights, and
+it comes with no student images or video. No accuracy is
+claimed anywhere in this file.
+
+If you run it without a video, it simply prints the steps
+of the pipeline.
 """
-from __future__ import annotations
 
+# The three labels used in the original project.
 LABELS = ("active", "passive", "absent")
 
 
-def classify_frame(frame) -> str:
-    """Placeholder classifier.
+def classify_frame(frame):
+    """Say if a student looks active, passive or absent.
 
-    A real implementation would run face/pose detection (for example
-    OpenCV Haar cascades or a DNN model) and map head pose / gaze /
-    presence signals to active, passive or absent. Returning 'passive'
-    here keeps the scaffold honest: no accuracy is claimed.
+    This is a placeholder (a stand-in). A real version would
+    use OpenCV to find the face and check head position and
+    gaze direction, then choose one of the three labels.
+
+    For now it always returns "passive", so that nobody
+    mistakes this outline for a working model.
     """
     return "passive"
 
 
-def run(source: str | None = None) -> None:
+def run(source=None):
+    """Run the outline, if OpenCV and a video are available."""
+    # OpenCV is optional. If it is not installed, just
+    # explain the pipeline steps and stop.
     try:
-        import cv2  # optional dependency
+        import cv2
     except ImportError:
-        print("OpenCV not installed (pip install opencv-python). "
-              "Pipeline: capture -> detect -> classify -> aggregate -> report.")
+        print("OpenCV is not installed (pip install opencv-python).")
+        print("Pipeline steps: capture -> detect -> classify -> count -> report.")
         return
+
     if not source:
-        print(f"OpenCV {cv2.__version__} available. Pass a consented video "
-              "path to run the scaffold; no sample student video is included.")
+        print(f"OpenCV {cv2.__version__} is available.")
+        print("Pass a video path (with consent) to run the outline.")
+        print("No sample student video is included in this repo.")
         return
-    capture = cv2.VideoCapture(source)
-    counts = {label: 0 for label in LABELS}
+
+    # Count how many frames get each label.
+    counts = {}
+    for label in LABELS:
+        counts[label] = 0
+
+    video = cv2.VideoCapture(source)
     while True:
-        ok, frame = capture.read()
-        if not ok:
-            break
-        counts[classify_frame(frame)] += 1
-    capture.release()
-    print("Frame counts (scaffold classifier):", counts)
+        # Read the next frame (one picture) from the video.
+        got_frame, frame = video.read()
+        if not got_frame:
+            break  # no more frames, so stop
+        label = classify_frame(frame)
+        counts[label] = counts[label] + 1
+
+    video.release()
+    print("Frame counts (placeholder classifier):", counts)
 
 
 if __name__ == "__main__":

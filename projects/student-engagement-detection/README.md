@@ -37,10 +37,10 @@ No student photographs, video frames or real student records are included in thi
 
 | File | Purpose |
 | --- | --- |
-| [`generate_data.py`](generate_data.py) | Deterministic synthetic session generator (30 anonymous students x 12 sessions). |
-| [`reporting.py`](reporting.py) | pandas reporting pipeline: active/passive/absent rates, engagement scores, at-risk flags, session and student summaries, time-saved estimate; writes CSV/JSON to `outputs/`. |
-| [`detection_scaffold.py`](detection_scaffold.py) | OpenCV pipeline structure (capture -> detect -> classify -> aggregate -> report). Recreated scaffold only: not the original model, no weights, no student images/video, no accuracy claimed. |
-| [`test_reporting.py`](test_reporting.py) | Self-checks: determinism, rates sum to 1, session/student counts, time-saved estimate. |
+| [`generate_data.py`](generate_data.py) | Makes the fake session data: 30 anonymous students x 12 sessions. Same data every run. |
+| [`reporting.py`](reporting.py) | Builds the report with pandas: active/passive/absent rates, engagement scores, at-risk flags, session and student summaries, time-saved estimate. Saves CSV/JSON to `outputs/`. |
+| [`detection_scaffold.py`](detection_scaffold.py) | Outline of the OpenCV part (capture, detect, classify, count, report). Recreated outline only: not the original model, no weights, no student images/video, no accuracy claimed. |
+| [`test_reporting.py`](test_reporting.py) | Simple checks: same data every run, rates add up to 100%, session/student counts, time-saved estimate. |
 | [`sample_sessions.csv`](sample_sessions.csv) | Small synthetic sample dataset. Not real student data. |
 | [`requirements.txt`](requirements.txt) | pandas; OpenCV optional for the scaffold. |
 
@@ -54,17 +54,32 @@ For each student in each session:
 
 These thresholds are documented demo rules chosen to make the reporting logic transparent. They are illustrative, not validated cut-offs from the original project, and in a real setting they should be agreed with instructors and reviewed against outcomes.
 
-### How to run
+### How to run (simple steps)
 
-From this folder:
+1. Open a terminal and go into this folder (`student-engagement-detection`).
+2. Install the library the code needs:
 
-```bash
-pip install -r requirements.txt
-python3 reporting.py       # session/student summaries -> outputs/
-python3 test_reporting.py  # self-checks
-```
+   ```bash
+   pip install -r requirements.txt
+   ```
 
-This prints the session summary and writes `session_summary.csv`, `student_summary.csv` and `summary.json` to `outputs/` (gitignored).
+3. Run the report. This makes the fake data, works out the engagement rates and scores, and flags students who may need support:
+
+   ```bash
+   python3 reporting.py
+   ```
+
+4. Run the simple checks to confirm everything works:
+
+   ```bash
+   python3 test_reporting.py
+   ```
+
+5. Look in the new `outputs/` folder. You will find `session_summary.csv` (one row per session), `student_summary.csv` (one row per student) and `summary.json` (the headline numbers).
+
+The code is written in a simple, step-by-step style with plain-English comments, so it is easy to read and explain. Start with `generate_data.py` (makes the fake data), then `reporting.py` (rates, scores and flags). `detection_scaffold.py` only shows the outline of the OpenCV part; it is not the original model.
+
+The `outputs/` folder is generated locally and is gitignored.
 
 ## Limitations
 

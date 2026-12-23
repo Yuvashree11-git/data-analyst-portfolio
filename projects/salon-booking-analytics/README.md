@@ -54,23 +54,38 @@ Monthly revenue trend, top services and busiest time windows are reported alongs
 
 | File | Purpose |
 | --- | --- |
-| [`generate_data.py`](generate_data.py) | Deterministic synthetic appointment generator (fixed seed, 12 months, 3 peak windows, ~23% capacity gap by design). |
-| [`analysis.py`](analysis.py) | pandas EDA + 8 KPIs, loads data into SQLite, executes `queries.sql`, writes CSV/JSON results and matplotlib charts to `outputs/`. |
-| [`queries.sql`](queries.sql) | Runnable SQLite SQL: JOINs, CTEs and window functions (RANK, LAG) for peak windows, top services, monthly revenue trend, cancellations and repeat customers. |
-| [`test_salon.py`](test_salon.py) | Self-checks: determinism, KPI ranges, 3 peak windows, 5 top services, all SQL queries run. |
+| [`generate_data.py`](generate_data.py) | Makes the fake appointment data. Same data every run (fixed seed), 12 months, 3 peak windows, about 23% capacity gap by design. |
+| [`analysis.py`](analysis.py) | Calculates the 8 KPIs with pandas, runs the SQL in `queries.sql`, and saves CSV/JSON results and charts to `outputs/`. |
+| [`queries.sql`](queries.sql) | SQL queries you can run: JOINs, CTEs and window functions (RANK, LAG). Each query starts with a comment saying what question it answers. |
+| [`test_salon.py`](test_salon.py) | Simple checks: same data every run, KPI ranges, 3 peak windows, 5 top services, all SQL queries run. |
 | [`requirements.txt`](requirements.txt) | pandas and matplotlib. |
 
-### How to run
+### How to run (simple steps)
 
-From this folder:
+1. Open a terminal and go into this folder (`salon-booking-analytics`).
+2. Install the two libraries the code needs:
 
-```bash
-pip install -r requirements.txt
-python3 analysis.py      # KPIs, SQL results, charts -> outputs/
-python3 test_salon.py    # self-checks
-```
+   ```bash
+   pip install -r requirements.txt
+   ```
 
-Outputs include `summary.json`, per-query CSVs, the synthetic appointments CSV and two charts. The `outputs/` folder is generated locally and is gitignored. Skills demonstrated: SQL (JOINs/CTEs/window functions), Python/pandas EDA, KPI design; the original dashboard work used Excel (PivotTables, Power Query) and Power BI, and Tableau is part of my current BI skill set.
+3. Run the analysis. This makes the fake data, calculates the 8 KPIs, runs the SQL queries and draws the charts:
+
+   ```bash
+   python3 analysis.py
+   ```
+
+4. Run the simple checks to confirm everything works:
+
+   ```bash
+   python3 test_salon.py
+   ```
+
+5. Look in the new `outputs/` folder. You will find `summary.json` (all headline numbers), one CSV per SQL query, the synthetic appointments CSV and two chart images.
+
+The code is written in a simple, step-by-step style with plain-English comments, so it is easy to read and explain. Start with `generate_data.py` (makes the fake data), then `analysis.py` (calculates the KPIs), then `queries.sql` (each query starts with the question it answers).
+
+The `outputs/` folder is generated locally and is gitignored. Skills demonstrated: SQL (JOINs/CTEs/window functions), Python/pandas EDA, KPI design; the original dashboard work used Excel (PivotTables, Power Query) and Power BI, and Tableau is part of my current BI skill set.
 
 ## Limitations
 
